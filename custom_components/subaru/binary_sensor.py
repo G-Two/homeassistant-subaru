@@ -56,7 +56,11 @@ BINARY_SENSOR_ICONS = {
 
 ON_VALUES = {
     BinarySensorDeviceClass.DOOR: [sc.DOOR_OPEN],
-    BinarySensorDeviceClass.POWER: [sc.IGNITION_ON],
+    BinarySensorDeviceClass.POWER: [
+        sc.IGNITION_ON,
+        sc.IGNITION_ON_MODERN,
+        sc.IGNITION_ON_REMOTE,
+    ],
     BinarySensorDeviceClass.WINDOW: [
         sc.WINDOW_OPEN,
         sc.WINDOW_VENTED,
