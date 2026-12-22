@@ -11,5 +11,5 @@
   "requirements": [
     "subarulink==0.7.22rc2"
   ],
-  "version": "0.7.23rc1"
+  "version": "0.7.24rc1"
 }
