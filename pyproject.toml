@@ -12,7 +12,7 @@ packages = ["custom_components"]
 [project.optional-dependencies]
 test = [
     "pytest-cov>=4.0.0",
-    "pytest-homeassistant",
+    "pytest-homeassistant[bluetooth]",
     "subarulink==0.7.22rc2"
 ]
 dev = [
