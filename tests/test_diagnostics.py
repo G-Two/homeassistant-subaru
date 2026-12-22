@@ -4,7 +4,7 @@ import json
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import load_fixture
+from pytest_homeassistant.common import load_fixture
 
 from custom_components.subaru.const import DOMAIN, FETCH_INTERVAL
 from custom_components.subaru.diagnostics import (
