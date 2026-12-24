@@ -20,6 +20,7 @@ from .const import (
     VEHICLE_CLIMATE_SELECTED_PRESET,
     VEHICLE_HAS_EV,
     VEHICLE_HAS_REMOTE_START,
+    VEHICLE_NAME,
     VEHICLE_VIN,
 )
 from .device import get_device_info
@@ -63,6 +64,7 @@ class SubaruClimateSelect(SelectEntity, RestoreEntity):
         """Initialize the selector for the vehicle."""
         self.coordinator = coordinator
         self.vin = vehicle_info[VEHICLE_VIN]
+        self.car_name = vehicle_info[VEHICLE_NAME]
         self.config_entry = config_entry
         self.entity_description = CLIMATE_SELECT
         self._attr_current_option = ""
@@ -95,9 +97,7 @@ class SubaruClimateSelect(SelectEntity, RestoreEntity):
 
     async def async_select_option(self, option: str) -> None:
         """Change the selected option."""
-        _LOGGER.debug(
-            "Selecting %s climate preset for %s", option, self.device_info["name"]
-        )
+        _LOGGER.debug("Selecting %s climate preset for %s", option, self.car_name)
         if option in self.options:
             self._attr_current_option = option
             self.coordinator.data.get(self.vin)[
